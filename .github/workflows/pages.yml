@@ -11,29 +11,43 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-
-      - uses: actions/configure-pages@v5
 
       - name: Install dependencies
         run: npm install
 
+      - name: Check source files
+        run: |
+          test -f src/main.tsx
+          test -f src/App.tsx
+
       - name: Build project
         run: |
-          mkdir -p src
-          mv App.tsx Chart.tsx Panels.tsx main.tsx data.ts trade.ts store.ts style.css src/
+          npx tsc --noEmit
           npx vite build --base="/${GITHUB_REPOSITORY#*/}/"
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload dist
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
-      - uses: actions/deploy-pages@v4
+      - name: Deploy
+        uses: actions/deploy-pages@v4
