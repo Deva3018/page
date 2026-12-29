@@ -10,7 +10,19 @@ type Tx = {
   lots: number; premium: number; debit: number; credit: number; balance: number; order: number
 }
 
-export default function Panels({ ws, set, now, index }: { ws: Workspace; set: (p: Partial<Workspace>) => void; now: number; index: number }) {
+export default function Panels({
+  ws,
+  set,
+  now,
+  index,
+  cycleStart,
+}: {
+  ws: Workspace
+  set: (p: Partial<Workspace>) => void
+  now: number
+  index: number
+  cycleStart: number
+}) {
   const s = ws.sim
   const [qty, setQty] = useState<Record<number, number>>({})
   const [editingBalance, setEditingBalance] = useState(false)
