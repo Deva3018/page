@@ -28,9 +28,15 @@ export default function Panels({
   const [editingBalance, setEditingBalance] = useState(false)
   const [balanceDraft, setBalanceDraft] = useState(String(ws.startingBalance))
   const [notice, setNotice] = useState('')
-  const rows = book(ws.positions, ws.exits, now, index)
+  const rows = book(
+  ws.positions,
+  ws.exits,
+  now,
+  index,
+  cycleStart
+)
   const future = ws.positions.some(p => p.t > now) || ws.exits.some(e => e.t > now)
-  const cur = premium(s, index)
+  const cur = premium(s, index, now, cycleStart)
   const edit = (p: Partial<Sim>) => set({ sim: { ...s, ...p } })
   const field = (label: string, key: 'strike' | 'base' | 'sens' | 'lots' | 'lot') => (
     <label>{label}<input type="number" min="0" value={s[key]}
