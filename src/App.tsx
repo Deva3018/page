@@ -102,7 +102,13 @@ export default function App() {
           {[1, 2, 5, 10].map(s => <option key={s} value={s}>{s}x</option>)}
         </select>
       </nav>
-      {!full && base.length > 0 && <Panels ws={ws} set={set} now={base[i].t} index={base[i].c} />}
+      {!full && base.length > 0 && <Panels
+  ws={ws}
+  set={set}
+  now={base[i].t}
+  index={base[i].c}
+  cycleStart={base[0].t}
+/>}
     </div>
   )
 }
